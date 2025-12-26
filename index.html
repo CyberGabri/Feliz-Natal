@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Ano Novo</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(to bottom, #0b1d3a, #1b3b6f);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARTÃO */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  animation: aparecer 2s ease;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.7) translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* FOTO */
+.foto {
+  width: 100%;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* TEXTO */
+h1 {
+  color: #ff4081;
+  margin-bottom: 10px;
+  animation: brilho 2s infinite alternate;
+}
+
+@keyframes brilho {
+  from { text-shadow: 0 0 6px #ffb3c1; }
+  to { text-shadow: 0 0 20px #ff4081; }
+}
+
+p {
+  color: #444;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.final {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff4081;
+  margin-top: 15px;
+}
+
+/* ❄️ NEVE REALISTA */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 1em;
+  user-select: none;
+  pointer-events: none;
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes sway {
+  0% { margin-left: 0px; }
+  50% { margin-left: 30px; }
+  100% { margin-left: 0px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NEVE -->
+<script>
+const snowflakes = 50;
+
+for (let i = 0; i < snowflakes; i++) {
+  const snow = document.createElement("div");
+  snow.classList.add("snowflake");
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 20) + "px";
+  snow.style.animationDuration = (6 + Math.random() * 6) + "s";
+  snow.style.opacity = Math.random();
+  snow.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(snow);
+}
+</script>
+
+<!-- CARTÃO -->
+<div class="card">
+
+  <h1>✨ Feliz Ano Novo, Lady Mayara! ✨</h1>
+
+  <p>
+    Que este novo ano chegue trazendo paz, saúde e infinitos motivos para sorrir para você e sua Filha.
+  </p>
+
+  <p>
+    Que cada dia seja marcado por amor, união e momentos que aqueçam o coração das duas.
+  </p>
+
+  <p>
+    Que a vida surpreenda vocês duas com leveza, proteção e muitas conquistas.
+  </p>
+
+  <p>
+    Que 2026 seja um ano de luz, esperança e felicidade verdadeira para vocês duas e para as pessoas que vocês amam. 💖
+  </p>
+
+  <div class="final">
+    🌟 Com carinho,<br>
+    Seu Aluno Dev Dalvan
+  </div>
+
+</div>
+
+</body>
+</html>
